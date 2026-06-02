@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pedidos | RL Restaurante</title>
+  <link rel="stylesheet" href="pedidos.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <main class="orders-app">
+    <header class="orders-header">
+      <div class="brand">
+        <span>RL</span>
+        <div>
+          <strong>Painel de pedidos</strong>
+          <small>Balcão e cozinha</small>
+        </div>
+      </div>
+      <nav class="header-actions">
+        <a href="admin.html">Painel ADM</a>
+        <a href="index.html">Área do cliente</a>
+      </nav>
+    </header>
+
+    <section class="operation-bar">
+      <div>
+        <span>Operação ao vivo</span>
+        <h1>Kanban de preparo</h1>
+        <p id="lastUpdate">Aguardando pedidos.</p>
+      </div>
+      <div class="live-indicator" id="liveIndicator">Tempo real</div>
+    </section>
+
+    <section class="filters">
+      <select id="statusFilter">
+        <option value="todos">Todos os status</option>
+        <option value="novo">Novos</option>
+        <option value="preparo">Em preparo</option>
+        <option value="pronto">Prontos</option>
+        <option value="entregue">Entregues</option>
+      </select>
+      <input id="tableFilter" placeholder="Filtrar por mesa" />
+      <select id="typeFilter">
+        <option value="todos">Todos os tipos</option>
+        <option value="restaurante">Restaurante</option>
+        <option value="delivery">Delivery</option>
+      </select>
+      <input id="searchFilter" placeholder="Buscar por nome, mesa, prato ou código" />
+    </section>
+
+    <section class="kanban" id="kanban"></section>
+  </main>
+
+  <div class="modal hidden" id="historyModal">
+    <div class="modal-box">
+      <button id="closeModal" class="modal-close" aria-label="Fechar histórico">×</button>
+      <h2 id="modalTitle">Histórico do pedido</h2>
+      <div id="orderHistory"></div>
+    </div>
+  </div>
+
+  <script src="pedidos.js"></script>
+</body>
+</html>

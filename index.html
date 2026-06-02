@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RL Restaurante | Cardápio Digital</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <nav class="navbar">
+        <div class="brand">
+          <span class="brand-mark">RL</span>
+          <div>
+            <strong>Restaurante</strong>
+            <small>café • almoço • jantar</small>
+          </div>
+        </div>
+        <a class="admin-link" href="admin.html">Painel ADM</a>
+      </nav>
+
+      <section class="hero-content">
+        <span class="eyebrow">Pedido por QR Code</span>
+        <h1>Faça seu pedido direto da mesa ou peça delivery.</h1>
+        <p>Informe seus dados, escolha seus pratos e envie o pedido para o balcão preparar em tempo real.</p>
+        <div class="hero-actions">
+          <a href="#cadastro" class="btn primary">Começar pedido</a>
+          <a href="#cardapio" class="btn ghost">Ver cardápio</a>
+        </div>
+      </section>
+    </header>
+
+    <main>
+
+      <section id="cadastro" class="customer-card reveal">
+        <div class="section-heading">
+          <span>Identificação</span>
+          <h2>Antes de pedir, diga como será o atendimento</h2>
+        </div>
+
+        <form id="customerForm" class="customer-form">
+          <div class="field">
+            <label for="customerName">Nome completo</label>
+            <input id="customerName" type="text" placeholder="Ex: João da Silva" required />
+          </div>
+          <div class="field">
+            <label for="peopleCount">Quantidade de pessoas</label>
+            <input id="peopleCount" type="number" min="1" value="1" required />
+          </div>
+          <div class="field">
+            <label for="orderType">Tipo de pedido</label>
+            <select id="orderType" required>
+              <option value="restaurante">Comer no restaurante</option>
+              <option value="delivery">Delivery</option>
+            </select>
+          </div>
+          <div class="field table-field">
+            <label for="tableNumber">Número da mesa</label>
+            <input id="tableNumber" type="number" min="1" placeholder="Ex: 12" />
+          </div>
+          <div class="delivery-fields hidden">
+            <div class="field">
+              <label for="customerPhone">Telefone</label>
+              <input id="customerPhone" type="tel" placeholder="Ex: (85) 99999-9999" />
+            </div>
+            <div class="field">
+              <label for="street">Rua</label>
+              <input id="street" type="text" placeholder="Nome da rua" />
+            </div>
+            <div class="field">
+              <label for="houseNumber">Número</label>
+              <input id="houseNumber" type="text" placeholder="Ex: 120" />
+            </div>
+            <div class="field wide">
+              <label for="reference">Ponto de referência</label>
+              <input id="reference" type="text" placeholder="Ex: perto da praça" />
+            </div>
+          </div>
+          <button class="btn primary" type="submit">Salvar dados</button>
+        </form>
+      </section>
+
+      <section id="cardapio" class="menu-area reveal">
+        <div class="section-heading">
+          <span>Cardápio do dia</span>
+          <h2>Escolha seus pratos e adicionais</h2>
+        </div>
+
+        <div class="menu-toolbar">
+          <div class="tabs" id="menuTabs"></div>
+          <div class="cart-pill">Carrinho: <strong id="cartCount">0</strong></div>
+        </div>
+
+        <div class="menu-grid" id="menuGrid"></div>
+      </section>
+    </main>
+
+    <aside class="cart-drawer" id="cartDrawer">
+      <div class="cart-header">
+        <div>
+          <span>Meu pedido</span>
+          <h3>Carrinho</h3>
+        </div>
+        <button id="closeCart" aria-label="Fechar carrinho">×</button>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-footer">
+        <div class="total-line"><span>Total</span><strong id="cartTotal">R$ 0,00</strong></div>
+        <button class="btn primary full" id="finishOrder">Finalizar pedido</button>
+      </div>
+    </aside>
+
+    <button class="floating-cart" id="openCart">🛒 <span id="floatingCount">0</span></button>
+    <div class="toast" id="toast"></div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
