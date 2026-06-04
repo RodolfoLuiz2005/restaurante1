@@ -73,6 +73,8 @@ img {
   box-shadow: var(--shadow);
   position: relative;
   animation: fadeIn .45s ease both;
+  padding-bottom: 44px;
+  
 }
 
 .navbar {
@@ -83,12 +85,13 @@ img {
   align-items: center;
   justify-content: space-between;
   gap: 18px;
-  animation: fadeInUp .42s ease both;
+  animation: fadeInUp .60xs ease both;
 }
 
 .brand {
   display: flex;
   align-items: center;
+  
   gap: 14px;
 }
 
@@ -729,6 +732,7 @@ main {
     width: 52px;
     height: 52px;
     flex: 0 0 auto;
+    text-align: center;
   }
 
   .brand strong,

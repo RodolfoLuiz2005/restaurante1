@@ -69,6 +69,14 @@ const defaultMenu = [
     price: 12.9,
     img: "https://images.unsplash.com/photo-1622597467836-f3285f2131b8?auto=format&fit=crop&w=900&q=80",
   },
+  {
+    id: crypto.randomUUID(),
+    category: "sobremesa",
+    name: "Pudim de Leite",
+    desc: "Pudim cremoso com calda de caramelo.",
+    price: 15.9,
+    img: "https://images.unsplash.com/photo-1568084680029-7c2e3a5c4a0d?auto=format&fit=crop&w=900&q=80",
+  },
 ];
 
 function getMenu() {

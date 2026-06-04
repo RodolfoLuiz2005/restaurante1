@@ -20,13 +20,12 @@
             <small>café • almoço • jantar</small>
           </div>
         </div>
-        <a class="admin-link" href="admin.html">Painel ADM</a>
       </nav>
 
       <section class="hero-content">
         <span class="eyebrow">Pedido por QR Code</span>
         <h1>Faça seu pedido direto da mesa ou peça delivery.</h1>
-        <p>Informe seus dados, escolha seus pratos e envie o pedido para o balcão preparar em tempo real.</p>
+        <!-- <p>Informe seus dados, escolha seus pratos e envie o pedido para o balcão preparar em tempo real.</p> -->
         <div class="hero-actions">
           <a href="#cadastro" class="btn primary">Começar pedido</a>
           <a href="#cardapio" class="btn ghost">Ver cardápio</a>
@@ -44,7 +43,7 @@
 
         <form id="customerForm" class="customer-form">
           <div class="field">
-            <label for="customerName">Nome completo</label>
+            <label for="customerName">Nome e SobreNome</label>
             <input id="customerName" type="text" placeholder="Ex: João da Silva" required />
           </div>
           <div class="field">
@@ -117,6 +116,9 @@
     <button class="floating-cart" id="openCart">🛒 <span id="floatingCount">0</span></button>
     <div class="toast" id="toast"></div>
   </div>
-  <script src="app.js"></script>
+  
 </body>
+
+<script src="app.js"></script>
+
 </html>

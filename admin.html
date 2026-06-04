@@ -1,130 +1,259 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Painel ADM | RL Restaurante</title>
-  <link rel="stylesheet" href="admin.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
-</head>
-<body>
-  <section class="login-screen" id="loginScreen">
-    <form class="login-box" id="loginForm">
-      <div class="logo">RL</div>
-      <span>Painel protegido</span>
-      <h1>Entrar no administrador</h1>
-      <p>Use a senha do administrador para controlar pedidos, cardápio e financeiro.</p>
-      <input id="adminPassword" type="password" placeholder="Senha do administrador" required />
-      <button type="submit">Entrar</button>
-      <small>Senha padrão: 987654329</small>
-    </form>
-  </section>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Painel ADM | RL Restaurante</title>
+    <link rel="stylesheet" href="admin.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
 
-  <main class="admin-app hidden" id="adminApp">
-    <aside class="sidebar">
-      <div class="brand"><span>RL</span><strong>Restaurante</strong></div>
-      <nav>
-        <a href="#dashboard" class="nav-link active" data-view="dashboard">Dashboard</a>
-        <a href="#cardapio" class="nav-link" data-view="menu">Cardápio diário</a>
-        <a href="#financeiro" class="nav-link" data-view="finance">Financeiro</a>
-        <a href="#historico" class="nav-link" data-view="history">Auditoria</a>
-      </nav>
-      <a href="pedidos.html" class="client-link orders-link">Abrir painel de pedidos</a>
-      <a href="index.html" class="client-link">Abrir área do cliente</a>
-    </aside>
-
-    <section class="content">
-      <header class="topbar">
-        <div>
-          <span>Administrador</span>
-          <h2 id="pageTitle">Dashboard</h2>
-        </div>
-        <button class="reset-btn" id="resetMonthlyBtn">🔒 Redefinir rendimento mensal</button>
-      </header>
-
-      <section class="view" id="dashboardView">
-        <div class="metrics">
-          <article><span>Pedidos no mês</span><strong id="monthOrderCount">0</strong><small id="monthOrders">0 pedidos</small></article>
-          <article><span>Pedidos hoje</span><strong id="todayOrders">0</strong><small>Atualizado agora</small></article>
-          <article><span>Total vendido</span><strong id="monthRevenue">R$ 0,00</strong><small>Mês atual</small></article>
-          <article><span>Ticket médio</span><strong id="avgTicket">R$ 0,00</strong><small>Média por pedido</small></article>
-        </div>
-        <article class="panel order-observer">
-          <div>
-            <span>Pedidos em operação</span>
-            <h3>Acompanhamento em tempo real</h3>
-            <p>O ADM acompanha os números. A movimentação dos pedidos acontece no painel do balcão/cozinha.</p>
-          </div>
-          <a href="pedidos.html" class="premium-link">Abrir pedidos</a>
-        </article>
-        <div class="dashboard-grid">
-          <article class="panel large finance-chart-card"><div class="panel-title"><h3>Renda mensal</h3><span>Pedidos do mês</span></div><div class="chart-container"><canvas id="revenueChart"></canvas></div></article>
-          <article class="panel"><div class="panel-title"><h3>Pedidos por status</h3></div><div id="statusSummary" class="status-summary"></div></article>
-          <article class="panel"><div class="panel-title"><h3>Top pratos</h3></div><div id="topProducts" class="ranking"></div></article>
-          <article class="panel large latest-panel"><div class="panel-title"><h3>Últimos pedidos recebidos</h3><span>Visão do ADM</span></div><div id="latestOrders" class="latest-orders"></div></article>
-          <article class="panel sales-type-chart-card"><div class="panel-title"><h3>Vendas por tipo</h3></div><div class="sales-type-chart-container"><canvas id="typeChart"></canvas><p class="empty-chart-message hidden" id="salesTypeEmpty">Nenhuma venda registrada ainda.</p></div></article>
-        </div>
-      </section>
-
-      <section class="view hidden" id="menuView">
-        <div class="panel menu-manager">
-          <div class="panel-title"><h3>Atualizar cardápio diário</h3><span>Itens aparecem no site do cliente</span></div>
-          <form id="menuForm" class="menu-form">
-            <input id="productName" placeholder="Nome do prato" required />
-            <select id="productCategory"><option>Café da Manhã</option><option>Almoço</option><option>Jantar</option><option>Bebidas</option><option>Sobremesas</option></select>
-            <input id="productPrice" type="number" min="0" step="0.01" placeholder="Preço" required />
-            <div class="upload-field">
-              <input id="productImageFile" type="file" accept="image/*" />
-              <label for="productImageFile" class="upload-label">
-                <span>Selecionar foto</span>
-                <small>PNG, JPG ou WEBP</small>
-              </label>
-              <div class="image-preview" id="imagePreview">
-                <span>Prévia</span>
-              </div>
-            </div>
-            <textarea id="productDesc" placeholder="Descrição do prato" required></textarea>
-            <button type="submit" id="productSubmitBtn">Adicionar item</button>
-            <button type="button" class="cancel-edit hidden" id="cancelEditBtn">Cancelar edição</button>
-          </form>
-          <div class="menu-list" id="adminMenuList"></div>
-        </div>
-      </section>
-
-      <section class="view hidden" id="financeView">
-        <div class="finance-actions">
-          <button class="download-btn" id="downloadPdfBtn">Baixar PDF</button>
-        </div>
-        <div class="metrics">
-          <article><span>Total vendido no mês</span><strong id="financeMonthTotal">R$ 0,00</strong><small>Período atual</small></article>
-          <article><span>Total vendido hoje</span><strong id="financeTodayTotal">R$ 0,00</strong><small>Dia atual</small></article>
-          <article><span>Pedidos do mês</span><strong id="financeOrderCount">0</strong><small>Todos os status</small></article>
-          <article><span>Ticket médio</span><strong id="financeAvgTicket">R$ 0,00</strong><small>Mês atual</small></article>
-        </div>
-        <article class="panel large finance-chart-card"><div class="panel-title"><h3>Gráfico financeiro</h3><span>Renda por dia do mês</span></div><div class="chart-container"><canvas id="financeChart"></canvas></div></article>
-      </section>
-
-      <section class="view hidden" id="historyView">
-        <article class="panel">
-          <div class="panel-title"><h3>Histórico e auditoria de pedidos</h3><span>Data, hora, status e responsável</span></div>
-          <div class="audit-list" id="auditList"></div>
-        </article>
-      </section>
+  <body>
+    <section class="login-screen" id="loginScreen">
+      <form class="login-box" id="loginForm">
+        <div class="logo">RL</div>
+        <span>Painel protegido</span>
+        <h1>Entrar no administrador</h1>
+        <p>
+          Use a senha do administrador para controlar pedidos, cardápio e
+          financeiro.
+        </p>
+        <input
+          id="adminPassword"
+          type="password"
+          placeholder="Senha do administrador"
+          required
+        />
+        <button type="submit">Entrar</button>
+        <small>Senha padrão: 987654329</small>
+      </form>
     </section>
-  </main>
 
-  <div class="modal hidden" id="historyModal">
-    <div class="modal-box">
-      <button id="closeModal" class="modal-close">×</button>
-      <h3 id="modalTitle">Histórico do pedido</h3>
-      <div id="orderHistory"></div>
+    <main class="admin-app hidden" id="adminApp">
+      <aside class="sidebar">
+        <div class="brand"><span>RL</span><strong>Restaurante</strong></div>
+        <nav>
+          <a href="#dashboard" class="nav-link active" data-view="dashboard"
+            >Dashboard</a
+          >
+          <a href="#cardapio" class="nav-link" data-view="menu"
+            >Cardápio diário</a
+          >
+          <a href="#financeiro" class="nav-link" data-view="finance"
+            >Financeiro</a
+          >
+          <a href="#historico" class="nav-link" data-view="history"
+            >Auditoria</a
+          >
+        </nav>
+        <a href="pedidos.html" class="client-link orders-link"
+          >Abrir painel de pedidos</a
+        >
+        <a href="index.html" class="client-link">Abrir área do cliente</a>
+      </aside>
+
+      <section class="content">
+        <header class="topbar">
+          <div>
+            <span>Administrador</span>
+            <h2 id="pageTitle">Dashboard</h2>
+          </div>
+          <button class="reset-btn" id="resetMonthlyBtn">
+            🔒 Redefinir rendimento mensal
+          </button>
+        </header>
+
+        <section class="view" id="dashboardView">
+          <div class="metrics">
+            <article>
+              <span>Pedidos no mês</span><strong id="monthOrderCount">0</strong
+              ><small id="monthOrders">0 pedidos</small>
+            </article>
+            <article>
+              <span>Pedidos hoje</span><strong id="todayOrders">0</strong
+              ><small>Atualizado agora</small>
+            </article>
+            <article>
+              <span>Total vendido</span
+              ><strong id="monthRevenue">R$ 0,00</strong
+              ><small>Mês atual</small>
+            </article>
+            <article>
+              <span>Ticket médio</span><strong id="avgTicket">R$ 0,00</strong
+              ><small>Média por pedido</small>
+            </article>
+          </div>
+          <article class="panel order-observer">
+            <div>
+              <span>Pedidos em operação</span>
+              <h3>Acompanhamento em tempo real</h3>
+              <p>
+                O ADM acompanha os números. A movimentação dos pedidos acontece
+                no painel do balcão/cozinha.
+              </p>
+            </div>
+            <a href="pedidos.html" class="premium-link">Abrir pedidos</a>
+          </article>
+          <div class="dashboard-grid">
+            <article class="panel large finance-chart-card">
+              <div class="panel-title">
+                <h3>Renda mensal</h3>
+                <span>Pedidos do mês</span>
+              </div>
+              <div class="chart-container">
+                <canvas id="revenueChart"></canvas>
+              </div>
+            </article>
+            <article class="panel">
+              <div class="panel-title">
+                <h3>Pedidos por status</h3>
+              </div>
+              <div id="statusSummary" class="status-summary"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-title">
+                <h3>Top pratos</h3>
+              </div>
+              <div id="topProducts" class="ranking"></div>
+            </article>
+            <article class="panel large latest-panel">
+              <div class="panel-title">
+                <h3>Últimos pedidos recebidos</h3>
+                <span>Visão do ADM</span>
+              </div>
+              <div id="latestOrders" class="latest-orders"></div>
+            </article>
+            <article class="panel sales-type-chart-card">
+              <div class="panel-title">
+                <h3>Vendas por tipo</h3>
+              </div>
+              <div class="sales-type-chart-container">
+                <canvas id="typeChart"></canvas>
+                <p class="empty-chart-message hidden" id="salesTypeEmpty">
+                  Nenhuma venda registrada ainda.
+                </p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view hidden" id="menuView">
+          <div class="panel menu-manager">
+            <div class="panel-title">
+              <h3>Atualizar cardápio diário</h3>
+              <span>Itens aparecem no site do cliente</span>
+            </div>
+            <form id="menuForm" class="menu-form">
+              <input id="productName" placeholder="Nome do prato" required />
+              <select id="productCategory">
+                <option>Café da Manhã</option>
+                <option>Almoço</option>
+                <option>Jantar</option>
+                <option>Bebidas</option>
+                <option>Sobremesas</option>
+              </select>
+              <input
+                id="productPrice"
+                type="number"
+                min="0"
+                step="0.01"
+                placeholder="Preço"
+                required
+              />
+              <div class="upload-field">
+                <input id="productImageFile" type="file" accept="image/*" />
+                <label for="productImageFile" class="upload-label">
+                  <span>Selecionar foto</span>
+                  <small>PNG, JPG ou WEBP</small>
+                </label>
+                <div class="image-preview" id="imagePreview">
+                  <span>Prévia</span>
+                </div>
+              </div>
+              <textarea
+                id="productDesc"
+                placeholder="Descrição do prato"
+                required
+              ></textarea>
+              <button type="submit" id="productSubmitBtn">
+                Adicionar item
+              </button>
+              <button
+                type="button"
+                class="cancel-edit hidden"
+                id="cancelEditBtn"
+              >
+                Cancelar edição
+              </button>
+            </form>
+            <div class="menu-list" id="adminMenuList"></div>
+          </div>
+        </section>
+
+        <section class="view hidden" id="financeView">
+          <div class="finance-actions">
+            <button class="download-btn" id="downloadPdfBtn">Baixar PDF</button>
+          </div>
+          <div class="metrics">
+            <article>
+              <span>Total vendido no mês</span
+              ><strong id="financeMonthTotal">R$ 0,00</strong
+              ><small>Período atual</small>
+            </article>
+            <article>
+              <span>Total vendido hoje</span
+              ><strong id="financeTodayTotal">R$ 0,00</strong
+              ><small>Dia atual</small>
+            </article>
+            <article>
+              <span>Pedidos do mês</span
+              ><strong id="financeOrderCount">0</strong
+              ><small>Todos os status</small>
+            </article>
+            <article>
+              <span>Ticket médio</span
+              ><strong id="financeAvgTicket">R$ 0,00</strong
+              ><small>Mês atual</small>
+            </article>
+          </div>
+          <article class="panel large finance-chart-card">
+            <div class="panel-title">
+              <h3>Gráfico financeiro</h3>
+              <span>Renda por dia do mês</span>
+            </div>
+            <div class="chart-container">
+              <canvas id="financeChart"></canvas>
+            </div>
+          </article>
+        </section>
+
+        <section class="view hidden" id="historyView">
+          <article class="panel">
+            <div class="panel-title">
+              <h3>Histórico e auditoria de pedidos</h3>
+              <span>Data, hora, status e responsável</span>
+            </div>
+            <div class="audit-list" id="auditList"></div>
+          </article>
+        </section>
+      </section>
+    </main>
+
+    <div class="modal hidden" id="historyModal">
+      <div class="modal-box">
+        <button id="closeModal" class="modal-close">×</button>
+        <h3 id="modalTitle">Histórico do pedido</h3>
+        <div id="orderHistory"></div>
+      </div>
     </div>
-  </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
-  <script src="admin.js"></script>
-</body>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+    <script src="admin.js"></script>
+  </body>
 </html>
